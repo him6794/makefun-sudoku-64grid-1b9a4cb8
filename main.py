@@ -116,6 +116,13 @@ def crack(puzzle):
                         progressed = True
             if not progressed:
                 return True
+            while queue:
+                idx = queue.popleft()
+                if grid[idx] or possible[idx].bit_count() != 1:
+                    continue
+                if not put(idx, possible[idx], log, queue, log2):
+                    return False
+            return True
 
     def backtrack(log, log2, mark, mark2):
         while len(log) > mark:
