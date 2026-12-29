@@ -67,12 +67,14 @@ def crack(puzzle):
         log.append(idx)
         remaining[0] -= 1
         for peer in PEERS[idx]:
-            if possible[peer] & bit:
+            _pp = possible[peer]
+            if _pp & bit:
                 log2.append((peer, bit))
-                possible[peer] &= ~bit
-                if not possible[peer]:
+                _pp &= ~bit
+                possible[peer] = _pp
+                if not _pp:
                     return False
-                if possible[peer] & (possible[peer] - 1) == 0:
+                if _pp & (_pp - 1) == 0:
                     queue.append(peer)
         return True
 
